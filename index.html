@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 主线确认</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg-color: #f5f5f0; /* 米白色纸张质感 */
+    --card-bg: #ffffff;
+    --text-primary: #2c2c2c;
+    --text-secondary: #666;
+    --accent-color: #1a1a1a; /* 近似黑色的深灰 */
+    --stamp-color: #d93025; /* 印泥红 */
+    --border-radius: 12px;
+    --shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+body {
+    margin: 0;
+    font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif; /* 使用衬线体 */
+    background: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.6s ease;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    margin: 20px;
+    padding: 50px 40px;
+    background: var(--card-bg);
+    box-shadow: var(--shadow);
+    border-radius: 2px; /* 稍微锐利一点，像纸张 */
+    position: relative;
+    overflow: hidden; /* 防止印章溢出 */
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* 顶部装饰线条，模仿信纸抬头 */
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: var(--accent-color);
+}
+
+h1 {
+    font-size: 16px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: 50px;
+    font-weight: 700;
+}
+
+/* 表单区域美化 */
+.form-group {
+    margin-bottom: 24px;
+    position: relative;
+}
+
+label {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 8px;
+    display: block;
+    letter-spacing: 1px;
+}
+
+select, input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--text-primary);
+    outline: none;
+    transition: all 0.3s ease;
+    -webkit-appearance: none; /* 去除默认下拉箭头 */
+}
+
+/* 自定义下拉箭头 */
+.select-wrapper {
+    position: relative;
+}
+.select-wrapper::after {
+    content: '▼';
+    font-size: 10px;
+    color: #999;
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+select:focus, input:focus {
+    background: #fff;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 4px rgba(0,0,0,0.05);
+}
+
+button {
+    width: 100%;
+    padding: 18px;
+    background: var(--accent-color);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* 结果区域 */
+.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.main-content {
+    text-align: center;
+    margin-top: 50px;
+    animation: slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.year-label {
+    font-size: 14px;
+    color: #aaa;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.big-goal {
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--accent-color);
+    line-height: 1;
+    margin: 10px 0 20px 0;
+    position: relative;
+    display: inline-block;
+}
+
+/* 给大标题加一点装饰 */
+.big-goal::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 4px;
+    background: var(--stamp-color);
+    margin: 10px auto 0;
+    opacity: 0.8;
+}
+
+.statement {
+    font-size: 18px;
+    line-height: 2;
+    margin: 40px 0;
+    color: #444;
+    font-style: italic;
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.warning-box {
+    border-left: 3px solid #ddd;
+    padding-left: 20px;
+    text-align: left;
+    margin: 30px 0;
+    color: #777;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* 确认后的状态 */
+body.mode-dark {
+    background: #111;
+}
+
+.container.confirmed {
+    transform: scale(1.02);
+    box-shadow: 0 0 50px rgba(255,255,255,0.1);
+    border: 2px solid var(--accent-color);
+}
+
+/* 印章样式 */
+.stamp {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    width: 140px;
+    height: 140px;
+    border: 4px solid var(--stamp-color);
+    border-radius: 50%;
+    color: var(--stamp-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* 初始状态：放大且透明 */
+    opacity: 0;
+    transform: scale(2) rotate(-15deg); 
+    pointer-events: none;
+    z-index: 10;
+    /* 混合模式让印章看起来像盖在纸上 */
+    mix-blend-mode: multiply; 
+    background: rgba(217, 48, 37, 0.03);
+    box-shadow: inset 0 0 0 2px var(--stamp-color); /* 双线圈效果 */
+}
+
+.stamp.animate {
+    animation: stampIn 0.4s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+
+@keyframes stampIn {
+    0% { opacity: 0; transform: scale(3) rotate(0deg); }
+    70% { opacity: 1; transform: scale(0.9) rotate(-15deg); }
+    100% { opacity: 0.9; transform: scale(1) rotate(-15deg); }
+}
+
+.stamp-inner {
+    border: 1px dashed var(--stamp-color);
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.stamp-top { font-size: 10px; letter-spacing: 1px; margin-bottom: 4px; }
+.stamp-center { font-size: 32px; font-weight: 900; letter-spacing: 2px; }
+.stamp-bottom { font-size: 10px; margin-top: 4px; font-family: sans-serif; }
+
+/* 锁定标记 */
+.lock-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--accent-color);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.5s ease 0.5s; /* 延迟显示 */
+}
+.lock-badge.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.final-message {
+    margin-top: 30px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+}
+
+/* 移动端适配 */
+@media (max-width: 600px) {
+    .container { padding: 30px 20px; margin: 10px; }
+    .big-goal { font-size: 56px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="app">
+    <div class="lock-badge" id="lockBadge">Locked & Confirmed</div>
+
+    <h1>2026 Focus Contract</h1>
+
+    <div id="inputForm">
+        <div class="form-group">
+            <input id="userName" placeholder="签署人姓名 (可选)">
+        </div>
+
+        <div class="form-group select-wrapper">
+            <select id="pain">
+                <option value="" disabled selected>2025 最消耗你的是什么？</option>
+                <option value="分散">精力分散 (Doing too much)</option>
+                <option value="焦虑">精神内耗 (Anxiety)</option>
+                <option value="虚无">努力没沉淀 (No Accumulation)</option>
+                <option value="被动">被外界推着走 (Passive)</option>
+                <option value="迷茫">没有方向 (Lost)</option>
+            </select>
+        </div>
+
+        <div class="form-group select-wrapper">
+            <select id="goal">
+                <option value="" disabled selected>2026 唯一主线</option>
+                <option value="财富">财富积累 (Wealth)</option>
+                <option value="专精">技能专精 (Mastery)</option>
+                <option value="体魄">强健体魄 (Health)</option>
+                <option value="连接">深度关系 (Connection)</option>
+                <option value="作品">打造作品 (Creation)</option>
+            </select>
+        </div>
+
+        <div class="form-group select-wrapper">
+            <select id="commit">
+                <option value="" disabled selected>投入强度承诺</option>
+                <option value="每天30分钟">每天雷打不动 30 分钟</option>
+                <option value="拒绝诱惑">拒绝除此之外的所有新机会</option>
+                <option value="死磕到底">不看结果，死磕一年</option>
+            </select>
+        </div>
+
+        <button onclick="generate()" id="genBtn">生成契约草稿</button>
+    </div>
+
+    <div id="result" class="hidden main-content">
+        <div class="year-label">MISSION 2026</div>
+        <div id="bigGoal" class="big-goal"></div>
+        
+        <div class="statement" id="powerText"></div>
+
+        <div class="warning-box">
+            <strong>⚠️ 警告 Warning</strong><br><br>
+            选择这条主线，意味着你要对其他所有诱惑说“不”。<br>
+            平庸的人什么都想要，<br>
+            强者只在一条路上走到黑。
+        </div>
+
+        <button onclick="confirm()" style="background-color: var(--stamp-color);">签字画押，锁定目标</button>
+        
+        <button onclick="reset()" style="background:transparent; color:#999; font-weight:400; font-size:12px; padding:10px; margin-top:0;">(犹豫了？重选)</button>
+    </div>
+
+    <div id="final" class="hidden final-message">
+        <p>契约已成。</p>
+        <p>请截图保存，设置为壁纸。</p>
+        <p>现在，去行动吧。</p>
+    </div>
+
+    <div id="stamp" class="stamp"></div>
+</div>
+
+<script>
+function generate() {
+    const pain = document.getElementById("pain").value;
+    const goal = document.getElementById("goal").value;
+    const commit = document.getElementById("commit").value;
+
+    if(!pain || !goal || !commit) {
+        // 简单的震动反馈
+        const btn = document.getElementById("genBtn");
+        btn.style.transform = "translateX(5px)";
+        setTimeout(() => btn.style.transform = "translateX(0)", 100);
+        setTimeout(() => btn.style.transform = "translateX(-5px)", 200);
+        setTimeout(() => btn.style.transform = "translateX(0)", 300);
+        return;
+    }
+
+    // 隐藏表单
+    document.getElementById("inputForm").style.display = 'none';
+    
+    // 显示结果
+    const resultDiv = document.getElementById("result");
+    resultDiv.style.display = 'block';
+    
+    // 填充内容
+    document.getElementById("bigGoal").innerText = goal;
+    document.getElementById("powerText").innerHTML = 
+    `为了告别 <strong>${pain}</strong>，<br>我承诺 <strong>${commit}</strong>。`;
+}
+
+function reset() {
+    document.getElementById("inputForm").style.display = 'block';
+    document.getElementById("result").style.display = 'none';
+}
+
+function confirm() {
+    const name = document.getElementById("userName").value || "Me";
+    const today = new Date();
+    const dateStr = today.getFullYear() + "." + String(today.getMonth() + 1).padStart(2, "0") + "." + String(today.getDate()).padStart(2, "0");
+
+    // 视觉变暗模式
+    document.body.classList.add("mode-dark");
+    document.getElementById("app").classList.add("confirmed");
+    document.getElementById("lockBadge").classList.add("show");
+
+    // 隐藏按钮区域
+    const buttons = document.querySelectorAll("#result button");
+    buttons.forEach(b => b.style.display = 'none');
+    
+    // 显示最终寄语
+    const finalMsg = document.getElementById("final");
+    finalMsg.style.display = 'block';
+    finalMsg.style.opacity = '1';
+
+    // 盖章动画
+    const stamp = document.getElementById("stamp");
+    stamp.innerHTML = `
+    <div class="stamp-inner">
+        <div class="stamp-top">OFFICIAL</div>
+        <div class="stamp-center">CONFIRMED</div>
+        <div class="stamp-bottom">${name} • ${dateStr}</div>
+    </div>
+    `;
+    stamp.classList.add("animate");
+}
+</script>
+
+</body>
+</html>
