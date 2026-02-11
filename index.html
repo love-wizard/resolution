@@ -3,445 +3,479 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026 主线确认</title>
+<title>2026 狠人契约</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --bg-color: #f5f5f0; /* 米白色纸张质感 */
-    --card-bg: #ffffff;
-    --text-primary: #2c2c2c;
-    --text-secondary: #666;
-    --accent-color: #1a1a1a; /* 近似黑色的深灰 */
-    --stamp-color: #d93025; /* 印泥红 */
-    --border-radius: 12px;
-    --shadow: 0 10px 30px rgba(0,0,0,0.05);
+    --bg-color: #1a1a1a;
+    --card-bg: #f0e6d2; /* 羊皮纸/旧报纸色 */
+    --red: #d93025;
+    --ink: #000;
+    --texture: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZjBlNmQyIi8+CjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9InJnYmEoMCwwLDAsMC4wNSkiLz4KPC9zdmc+');
 }
 
 body {
     margin: 0;
-    font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif; /* 使用衬线体 */
+    font-family: 'Noto Sans SC', sans-serif;
     background: var(--bg-color);
-    color: var(--text-primary);
+    color: var(--ink);
     min-height: 100vh;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-    transition: background 0.6s ease;
+    padding: 20px;
+    box-sizing: border-box;
 }
 
-.container {
-    width: 100%;
-    max-width: 480px;
-    margin: 20px;
-    padding: 50px 40px;
-    background: var(--card-bg);
-    box-shadow: var(--shadow);
-    border-radius: 2px; /* 稍微锐利一点，像纸张 */
-    position: relative;
-    overflow: hidden; /* 防止印章溢出 */
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-
-/* 顶部装饰线条，模仿信纸抬头 */
-.container::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 6px;
-    background: var(--accent-color);
-}
-
-h1 {
-    font-size: 16px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--text-secondary);
+/* 标题区 */
+.header {
     text-align: center;
-    margin-bottom: 50px;
-    font-weight: 700;
+    color: #fff;
+    margin-bottom: 20px;
+}
+.header h1 {
+    font-family: 'ZCOOL XiaoWei', serif;
+    font-size: 28px;
+    letter-spacing: 4px;
+    margin: 0;
+    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+.header p {
+    font-size: 12px;
+    opacity: 0.6;
+    margin-top: 5px;
 }
 
-/* 表单区域美化 */
-.form-group {
-    margin-bottom: 24px;
-    position: relative;
+/* 输入区域 */
+.input-panel {
+    width: 100%;
+    max-width: 400px;
+    background: #2a2a2a;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    border: 1px solid #333;
+    transition: 0.3s;
+}
+
+.input-group {
+    margin-bottom: 15px;
 }
 
 label {
-    font-size: 12px;
-    color: #999;
-    margin-bottom: 8px;
     display: block;
-    letter-spacing: 1px;
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 5px;
 }
 
-select, input {
+input, select {
     width: 100%;
     box-sizing: border-box;
-    padding: 16px;
-    background: #fafafa;
-    border: 1px solid #e0e0e0;
+    padding: 12px;
+    background: #333;
+    border: 1px solid #444;
+    color: #fff;
     border-radius: 8px;
     font-size: 16px;
-    font-family: inherit;
-    color: var(--text-primary);
     outline: none;
-    transition: all 0.3s ease;
-    -webkit-appearance: none; /* 去除默认下拉箭头 */
+}
+input:focus, select:focus {
+    border-color: #fff;
 }
 
-/* 自定义下拉箭头 */
-.select-wrapper {
-    position: relative;
-}
-.select-wrapper::after {
-    content: '▼';
-    font-size: 10px;
-    color: #999;
-    position: absolute;
-    right: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    pointer-events: none;
-}
-
-select:focus, input:focus {
-    background: #fff;
-    border-color: var(--accent-color);
-    box-shadow: 0 0 0 4px rgba(0,0,0,0.05);
-}
-
-button {
+.primary-btn {
     width: 100%;
-    padding: 18px;
-    background: var(--accent-color);
-    color: #fff;
+    padding: 15px;
+    background: #fff;
+    color: #000;
+    font-weight: 900;
     border: none;
     border-radius: 8px;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 2px;
+    font-size: 18px;
+    margin-top: 10px;
     cursor: pointer;
-    margin-top: 20px;
-    transition: all 0.3s ease;
+    box-shadow: 0 4px 0 #999;
+    transition: 0.1s;
+}
+.primary-btn:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+/* 核心卡片 - 看起来像一张贴在墙上的告示 */
+.contract-card {
+    display: none; /* 初始隐藏 */
+    width: 100%;
+    max-width: 360px;
+    background: var(--card-bg);
+    background-image: var(--texture);
+    padding: 30px 20px;
     position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    text-align: center;
+    border: 2px solid #000;
+    /* 撕裂边缘效果 */
+    clip-path: polygon(
+        0% 0%, 100% 0%, 100% 100%, 
+        95% 98%, 90% 100%, 85% 98%, 80% 100%, 75% 98%, 70% 100%, 65% 98%, 60% 100%, 55% 98%, 50% 100%, 
+        45% 98%, 40% 100%, 35% 98%, 30% 100%, 25% 98%, 20% 100%, 15% 98%, 10% 100%, 5% 98%, 0% 100%
+    );
+    margin-bottom: 40px;
+    animation: dropIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes dropIn {
+    from { transform: scale(0.8) translateY(-50px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* 装饰钉子 */
+.contract-card::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 12px;
+    background: #333;
+    border-radius: 50%;
+    box-shadow: inset 2px 2px 5px rgba(255,255,255,0.2), 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.title-box {
+    border-bottom: 3px solid #000;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+}
+
+.title-box h2 {
+    font-family: 'ZCOOL XiaoWei', serif;
+    font-size: 32px;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.title-box .sub {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.content-row {
+    margin: 25px 0;
+}
+
+.label-text {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+.value-text {
+    font-size: 28px;
+    font-weight: 900;
+    color: #000;
+    background: rgba(0,0,0,0.05);
+    padding: 5px 10px;
+    display: inline-block;
+    transform: rotate(-1deg);
+}
+
+.bet-section {
+    border: 2px dashed #000;
+    padding: 15px;
+    margin-top: 30px;
+    position: relative;
+    background: #fff;
+}
+
+.bet-label {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #000;
+    color: #fff;
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.bet-text {
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: bold;
+}
+
+.highlight {
+    color: var(--red);
+    text-decoration: underline;
+}
+
+.sign-area {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.sign-box {
+    text-align: left;
+}
+
+.sign-line {
+    width: 100px;
+    height: 1px;
+    background: #000;
+    margin-top: 30px;
+}
+
+.handwritten {
+    font-family: cursive; /* 模拟手写 */
+    font-size: 20px;
+    color: #333;
+    transform: rotate(-5deg);
+    display: block;
+    margin-bottom: -10px;
+}
+
+/* 弹幕印章效果 */
+.stamp-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* 让点击穿透 */
     overflow: hidden;
 }
 
-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-}
-
-button:active {
-    transform: translateY(0);
-}
-
-/* 结果区域 */
-.hidden {
-    display: none;
-    opacity: 0;
-}
-
-.main-content {
-    text-align: center;
-    margin-top: 50px;
-    animation: slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-}
-
-@keyframes slideUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.year-label {
-    font-size: 14px;
-    color: #aaa;
-    letter-spacing: 4px;
-    margin-bottom: 10px;
-}
-
-.big-goal {
-    font-size: 72px;
+.friend-stamp {
+    position: absolute;
+    border: 3px solid var(--red);
+    color: var(--red);
     font-weight: 900;
-    color: var(--accent-color);
-    line-height: 1;
-    margin: 10px 0 20px 0;
-    position: relative;
-    display: inline-block;
-}
-
-/* 给大标题加一点装饰 */
-.big-goal::after {
-    content: '';
-    display: block;
-    width: 40px;
-    height: 4px;
-    background: var(--stamp-color);
-    margin: 10px auto 0;
-    opacity: 0.8;
-}
-
-.statement {
-    font-size: 18px;
-    line-height: 2;
-    margin: 40px 0;
-    color: #444;
-    font-style: italic;
-    background: #f9f9f9;
-    padding: 20px;
-    border-radius: 8px;
-}
-
-.warning-box {
-    border-left: 3px solid #ddd;
-    padding-left: 20px;
-    text-align: left;
-    margin: 30px 0;
-    color: #777;
+    padding: 5px 10px;
     font-size: 14px;
-    line-height: 1.8;
+    border-radius: 4px;
+    opacity: 0;
+    transform: scale(2) rotate(15deg);
+    mix-blend-mode: multiply;
+    animation: stampSmash 0.3s forwards;
 }
 
-/* 确认后的状态 */
-body.mode-dark {
-    background: #111;
+@keyframes stampSmash {
+    to { opacity: 0.8; transform: scale(1) rotate(var(--r)); }
 }
 
-.container.confirmed {
-    transform: scale(1.02);
-    box-shadow: 0 0 50px rgba(255,255,255,0.1);
-    border: 2px solid var(--accent-color);
-}
-
-/* 印章样式 */
-.stamp {
-    position: absolute;
-    bottom: 40px;
-    right: 40px;
-    width: 140px;
-    height: 140px;
-    border: 4px solid var(--stamp-color);
-    border-radius: 50%;
-    color: var(--stamp-color);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+/* 底部操作区 */
+.action-area {
+    display: none;
     text-align: center;
-    /* 初始状态：放大且透明 */
-    opacity: 0;
-    transform: scale(2) rotate(-15deg); 
-    pointer-events: none;
-    z-index: 10;
-    /* 混合模式让印章看起来像盖在纸上 */
-    mix-blend-mode: multiply; 
-    background: rgba(217, 48, 37, 0.03);
-    box-shadow: inset 0 0 0 2px var(--stamp-color); /* 双线圈效果 */
+    color: #666;
+    font-size: 12px;
+    width: 100%;
+    max-width: 360px;
 }
 
-.stamp.animate {
-    animation: stampIn 0.4s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+.action-btn {
+    background: transparent;
+    border: 1px solid #666;
+    color: #888;
+    padding: 8px 16px;
+    border-radius: 20px;
+    margin: 0 5px;
+    cursor: pointer;
+}
+.action-btn:hover {
+    background: #333;
+    color: #fff;
+    border-color: #333;
 }
 
-@keyframes stampIn {
-    0% { opacity: 0; transform: scale(3) rotate(0deg); }
-    70% { opacity: 1; transform: scale(0.9) rotate(-15deg); }
-    100% { opacity: 0.9; transform: scale(1) rotate(-15deg); }
-}
-
-.stamp-inner {
-    border: 1px dashed var(--stamp-color);
-    width: 120px;
-    height: 120px;
+/* 指纹按钮 */
+.fingerprint-btn {
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+    border: 4px solid rgba(255,255,255,0.2);
+    font-size: 12px;
+    cursor: pointer;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
+    box-shadow: 0 5px 15px rgba(217, 48, 37, 0.4);
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
 }
 
-.stamp-top { font-size: 10px; letter-spacing: 1px; margin-bottom: 4px; }
-.stamp-center { font-size: 32px; font-weight: 900; letter-spacing: 2px; }
-.stamp-bottom { font-size: 10px; margin-top: 4px; font-family: sans-serif; }
-
-/* 锁定标记 */
-.lock-badge {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    background: var(--accent-color);
-    color: #fff;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 10px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    opacity: 0;
-    transform: translateY(-10px);
-    transition: all 0.5s ease 0.5s; /* 延迟显示 */
-}
-.lock-badge.show {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.final-message {
-    margin-top: 30px;
-    font-size: 14px;
-    color: var(--text-secondary);
-    letter-spacing: 2px;
-}
-
-/* 移动端适配 */
-@media (max-width: 600px) {
-    .container { padding: 30px 20px; margin: 10px; }
-    .big-goal { font-size: 56px; }
-}
 </style>
 </head>
 <body>
 
-<div class="container" id="app">
-    <div class="lock-badge" id="lockBadge">Locked & Confirmed</div>
+<div class="header">
+    <h1>2026 狠人契约</h1>
+    <p>拒绝假大空，只要真结果</p>
+</div>
 
-    <h1>2026 Focus Contract</h1>
-
-    <div id="inputForm">
-        <div class="form-group">
-            <input id="userName" placeholder="签署人姓名 (可选)">
-        </div>
-
-        <div class="form-group select-wrapper">
-            <select id="pain">
-                <option value="" disabled selected>2025 最消耗你的是什么？</option>
-                <option value="分散">精力分散 (Doing too much)</option>
-                <option value="焦虑">精神内耗 (Anxiety)</option>
-                <option value="虚无">努力没沉淀 (No Accumulation)</option>
-                <option value="被动">被外界推着走 (Passive)</option>
-                <option value="迷茫">没有方向 (Lost)</option>
-            </select>
-        </div>
-
-        <div class="form-group select-wrapper">
-            <select id="goal">
-                <option value="" disabled selected>2026 唯一主线</option>
-                <option value="财富">财富积累 (Wealth)</option>
-                <option value="专精">技能专精 (Mastery)</option>
-                <option value="体魄">强健体魄 (Health)</option>
-                <option value="连接">深度关系 (Connection)</option>
-                <option value="作品">打造作品 (Creation)</option>
-            </select>
-        </div>
-
-        <div class="form-group select-wrapper">
-            <select id="commit">
-                <option value="" disabled selected>投入强度承诺</option>
-                <option value="每天30分钟">每天雷打不动 30 分钟</option>
-                <option value="拒绝诱惑">拒绝除此之外的所有新机会</option>
-                <option value="死磕到底">不看结果，死磕一年</option>
-            </select>
-        </div>
-
-        <button onclick="generate()" id="genBtn">生成契约草稿</button>
+<div class="input-panel" id="inputPanel">
+    <div class="input-group">
+        <label>你是谁</label>
+        <input type="text" id="username" placeholder="输入你的大名/花名">
     </div>
 
-    <div id="result" class="hidden main-content">
-        <div class="year-label">MISSION 2026</div>
-        <div id="bigGoal" class="big-goal"></div>
-        
-        <div class="statement" id="powerText"></div>
+    <div class="input-group">
+        <label>2026 唯一主线 (立 Flag)</label>
+        <select id="mainGoal">
+            <option value="暴富">搞钱 (资产翻倍)</option>
+            <option value="脱单">脱单 (带人回家)</option>
+            <option value="身材">身材 (练出腹肌)</option>
+            <option value="技能">技能 (考下证书)</option>
+            <option value="自由">自由 (辞职创业)</option>
+        </select>
+    </div>
 
-        <div class="warning-box">
-            <strong>⚠️ 警告 Warning</strong><br><br>
-            选择这条主线，意味着你要对其他所有诱惑说“不”。<br>
-            平庸的人什么都想要，<br>
-            强者只在一条路上走到黑。
+    <div class="input-group">
+        <label>做不到怎么办 (发毒誓)</label>
+        <select id="punishment">
+            <option value="群里发1000元红包">群里发 1000 元红包</option>
+            <option value="吃素一个月">吃素一个月，不沾荤腥</option>
+            <option value="剃光头">剃光头 (不论男女)</option>
+            <option value="直播深蹲500个">直播深蹲 500 个</option>
+            <option value="做所有人的一天保姆">做所有人的一天保姆</option>
+            <option value="承认自己是菜狗">承认自己是菜狗</option>
+        </select>
+    </div>
+
+    <button class="primary-btn" onclick="createContract()">生成契约 (离手无悔)</button>
+</div>
+
+<div class="contract-card" id="card">
+    <div class="stamp-container" id="stampLayer"></div>
+    
+    <div class="title-box">
+        <h2>目标锁定书</h2>
+        <div class="sub">OFFICIAL COMMITMENT 2026</div>
+    </div>
+
+    <div class="content-row">
+        <div class="label-text">挑战者 CHALLENGER</div>
+        <div class="value-text" id="cardName">张三</div>
+    </div>
+
+    <div class="content-row">
+        <div class="label-text">2026 核心主线 MAIN QUEST</div>
+        <div class="value-text" id="cardGoal" style="font-size: 36px; color: var(--red);">搞钱</div>
+    </div>
+
+    <div class="bet-section">
+        <div class="bet-label">赌注 STAKES</div>
+        <div class="bet-text">
+            如果 2026 年结束未达成此目标，<br>
+            我自愿：<span class="highlight" id="cardPunishment">群里发1000元红包</span>
         </div>
-
-        <button onclick="confirm()" style="background-color: var(--stamp-color);">签字画押，锁定目标</button>
-        
-        <button onclick="reset()" style="background:transparent; color:#999; font-weight:400; font-size:12px; padding:10px; margin-top:0;">(犹豫了？重选)</button>
     </div>
 
-    <div id="final" class="hidden final-message">
-        <p>契约已成。</p>
-        <p>请截图保存，设置为壁纸。</p>
-        <p>现在，去行动吧。</p>
+    <div class="sign-area">
+        <div class="sign-box">
+            <div class="label-text">立据人 SIGNATURE</div>
+            <div class="handwritten" id="handSign">张三</div>
+            <div class="sign-line"></div>
+        </div>
+        <div class="sign-box" style="text-align: right;">
+            <div class="label-text">见证人 WITNESS</div>
+            <div class="fingerprint-btn" onclick="addFriendStamp(event)">按手印<br>见证</div>
+        </div>
     </div>
+</div>
 
-    <div id="stamp" class="stamp"></div>
+<div class="action-area" id="actionArea">
+    <p>☝️ 点击右下角红圈，邀请朋友模拟“盖章”</p>
+    <p>截图分享到群里，让大家截图留证</p>
+    <button class="action-btn" onclick="reset()">重写</button>
 </div>
 
 <script>
-function generate() {
-    const pain = document.getElementById("pain").value;
-    const goal = document.getElementById("goal").value;
-    const commit = document.getElementById("commit").value;
+    const stamps = [
+        "坐等打脸", "是个狠人", "已截图", "骗人是小狗", 
+        "勇气可嘉", "朕已阅", "监督中", "支持！", 
+        "我不信", "牛逼"
+    ];
 
-    if(!pain || !goal || !commit) {
-        // 简单的震动反馈
-        const btn = document.getElementById("genBtn");
-        btn.style.transform = "translateX(5px)";
-        setTimeout(() => btn.style.transform = "translateX(0)", 100);
-        setTimeout(() => btn.style.transform = "translateX(-5px)", 200);
-        setTimeout(() => btn.style.transform = "translateX(0)", 300);
-        return;
+    function createContract() {
+        const name = document.getElementById('username').value || "神秘人";
+        const goal = document.getElementById('mainGoal').value;
+        const goalText = document.getElementById('mainGoal').options[document.getElementById('mainGoal').selectedIndex].text;
+        const punishment = document.getElementById('punishment').value;
+
+        // 填充内容
+        document.getElementById('cardName').innerText = name;
+        document.getElementById('handSign').innerText = name;
+        // 提取括号前的核心词
+        document.getElementById('cardGoal').innerText = goalText.split(' ')[0]; 
+        document.getElementById('cardPunishment').innerText = punishment;
+
+        // 切换界面
+        document.getElementById('inputPanel').style.display = 'none';
+        document.getElementById('card').style.display = 'block';
+        document.getElementById('actionArea').style.display = 'block';
+        
+        // 更改背景色增加氛围
+        document.body.style.background = '#4a0e0e'; // 暗红色背景
     }
 
-    // 隐藏表单
-    document.getElementById("inputForm").style.display = 'none';
-    
-    // 显示结果
-    const resultDiv = document.getElementById("result");
-    resultDiv.style.display = 'block';
-    
-    // 填充内容
-    document.getElementById("bigGoal").innerText = goal;
-    document.getElementById("powerText").innerHTML = 
-    `为了告别 <strong>${pain}</strong>，<br>我承诺 <strong>${commit}</strong>。`;
-}
+    function addFriendStamp(e) {
+        e.stopPropagation(); // 防止冒泡
+        
+        const container = document.getElementById('stampLayer');
+        const stamp = document.createElement('div');
+        stamp.className = 'friend-stamp';
+        
+        // 随机内容
+        stamp.innerText = stamps[Math.floor(Math.random() * stamps.length)];
+        
+        // 随机位置 (限制在卡片内部)
+        const x = Math.random() * 60 + 20; // 20% - 80%
+        const y = Math.random() * 60 + 20;
+        const rotate = Math.random() * 40 - 20; // -20deg to 20deg
+        
+        stamp.style.left = x + '%';
+        stamp.style.top = y + '%';
+        stamp.style.setProperty('--r', rotate + 'deg');
+        
+        // 随机颜色 (红、蓝、紫)
+        const colors = ['#d93025', '#1a73e8', '#8e24aa', '#000'];
+        stamp.style.color = colors[Math.floor(Math.random() * colors.length)];
+        stamp.style.borderColor = stamp.style.color;
 
-function reset() {
-    document.getElementById("inputForm").style.display = 'block';
-    document.getElementById("result").style.display = 'none';
-}
+        container.appendChild(stamp);
+        
+        // 简单的触觉反馈模拟
+        if (navigator.vibrate) {
+            navigator.vibrate(50);
+        }
+    }
 
-function confirm() {
-    const name = document.getElementById("userName").value || "Me";
-    const today = new Date();
-    const dateStr = today.getFullYear() + "." + String(today.getMonth() + 1).padStart(2, "0") + "." + String(today.getDate()).padStart(2, "0");
-
-    // 视觉变暗模式
-    document.body.classList.add("mode-dark");
-    document.getElementById("app").classList.add("confirmed");
-    document.getElementById("lockBadge").classList.add("show");
-
-    // 隐藏按钮区域
-    const buttons = document.querySelectorAll("#result button");
-    buttons.forEach(b => b.style.display = 'none');
-    
-    // 显示最终寄语
-    const finalMsg = document.getElementById("final");
-    finalMsg.style.display = 'block';
-    finalMsg.style.opacity = '1';
-
-    // 盖章动画
-    const stamp = document.getElementById("stamp");
-    stamp.innerHTML = `
-    <div class="stamp-inner">
-        <div class="stamp-top">OFFICIAL</div>
-        <div class="stamp-center">CONFIRMED</div>
-        <div class="stamp-bottom">${name} • ${dateStr}</div>
-    </div>
-    `;
-    stamp.classList.add("animate");
-}
+    function reset() {
+        document.getElementById('inputPanel').style.display = 'block';
+        document.getElementById('card').style.display = 'none';
+        document.getElementById('actionArea').style.display = 'none';
+        document.getElementById('stampLayer').innerHTML = ''; // 清空印章
+        document.body.style.background = '#1a1a1a';
+    }
 </script>
 
 </body>
