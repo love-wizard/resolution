@@ -3,352 +3,193 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>2026 狠人契约 - 社交版</title>
+    <title>2026 狠人契约 - 制图版</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
-
     <style>
         :root {
-            --bg-color: #1a1a1a;
-            --card-bg: #f2ede4;
-            --red: #d93025;
-            --black: #222;
-            --texture: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZjJlZGU0Ii8+CjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9InJnYmEoMCwwLDAsMC4wNSkiLz4KPC9zdmc+');
+            --bg-color: #121212;
+            --card-bg: #f4f1ea;
+            --red: #c62828;
+            --texture: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZjRmMWVhIi8+CjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9InJnYmEoMCwwLDAsMC4wNSkiLz4KPC9zdmc+');
         }
 
         body {
-            margin: 0;
-            font-family: 'Noto Sans SC', sans-serif;
-            background: var(--bg-color);
-            color: var(--black);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px;
-            box-sizing: border-box;
-            transition: background 0.5s ease;
+            margin: 0; font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg-color); color: #333;
+            display: flex; flex-direction: column; align-items: center; padding: 20px;
         }
 
-        .header { text-align: center; color: #fff; margin-bottom: 20px; }
-        .header h1 { font-family: 'ZCOOL XiaoWei', serif; font-size: 32px; letter-spacing: 4px; margin: 0; }
-        .header p { font-size: 12px; opacity: 0.6; margin-top: 5px; }
-
-        /* 输入面板样式 */
+        /* 引导区域 */
         .input-panel {
-            width: 100%;
-            max-width: 400px;
-            background: #2a2a2a;
-            padding: 25px;
-            border-radius: 16px;
-            border: 1px solid #333;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            box-sizing: border-box;
+            width: 100%; max-width: 400px; background: #1e1e1e; padding: 25px;
+            border-radius: 20px; box-sizing: border-box; color: #eee;
         }
-
         .input-group { margin-bottom: 20px; }
-        label { display: block; color: #888; font-size: 12px; margin-bottom: 8px; font-weight: bold; }
+        label { display: block; color: #888; font-size: 12px; margin-bottom: 8px; }
         input, select {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 14px;
-            background: #333;
-            border: 1px solid #444;
-            color: #fff;
-            border-radius: 10px;
-            font-size: 16px;
-            outline: none;
-            -webkit-appearance: none;
+            width: 100%; box-sizing: border-box; padding: 14px; background: #2c2c2c;
+            border: 1px solid #3d3d3d; color: #fff; border-radius: 12px; font-size: 16px;
+        }
+        .btn-generate {
+            width: 100%; padding: 16px; background: #fff; color: #000;
+            font-weight: 900; border: none; border-radius: 12px; font-size: 18px; cursor: pointer;
         }
 
-        .primary-btn {
-            width: 100%;
-            padding: 16px;
-            background: #fff;
-            color: #000;
-            font-weight: 900;
-            border: none;
-            border-radius: 10px;
-            font-size: 18px;
-            cursor: pointer;
-            box-shadow: 0 4px 0 #999;
-        }
-        .primary-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #666; }
-
-        /* 契约卡片样式 */
+        /* 契约卡片 */
         .contract-card {
-            display: none;
-            width: 100%;
-            max-width: 360px;
-            background: var(--card-bg);
-            background-image: var(--texture);
-            padding: 40px 25px 30px;
-            position: relative;
-            border: 2px solid #000;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
-            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 50% 98%, 0% 100%);
-            margin-bottom: 25px;
-            box-sizing: border-box;
-            animation: slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+            display: none; width: 100%; max-width: 375px;
+            background: var(--card-bg) var(--texture);
+            padding: 40px 30px; position: relative; border: 2px solid #000;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+            box-sizing: border-box; overflow: hidden;
+            cursor: crosshair; /* 提示用户可以点击 */
         }
 
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(30px) rotate(2deg); }
-            to { opacity: 1; transform: translateY(0) rotate(0deg); }
-        }
-
-        .title-box { border-bottom: 3px solid #000; margin-bottom: 25px; text-align: center; padding-bottom: 10px; }
-        .title-box h2 { font-family: 'ZCOOL XiaoWei', serif; font-size: 36px; margin: 0; }
-
-        .content-row { margin: 25px 0; text-align: center; }
-        .label-text { font-size: 11px; color: #777; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; }
-        .value-text { font-size: 32px; font-weight: 900; background: rgba(0,0,0,0.05); padding: 5px 15px; display: inline-block; margin-top: 5px; }
-
-        .bet-section {
-            background: #fff;
-            border: 2px dashed #000;
-            padding: 15px;
-            margin-top: 30px;
-            position: relative;
-            text-align: center;
-        }
-        .bet-label {
-            position: absolute;
-            top: -11px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #000;
-            color: #fff;
-            padding: 2px 10px;
-            font-size: 10px;
-            font-weight: bold;
-        }
-        .bet-text { font-weight: 900; font-size: 16px; line-height: 1.5; color: var(--red); }
-
-        /* 印章交互层 */
-        .stamp-layer {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none; overflow: hidden; z-index: 10;
-        }
-        .stamp {
-            position: absolute; font-weight: 900; padding: 5px 10px; border-radius: 4px;
-            opacity: 0; mix-blend-mode: multiply; z-index: 11;
-            animation: stampIn 0.2s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
-        }
-        @keyframes stampIn {
-            0% { transform: scale(4) rotate(var(--r)); opacity: 0; }
-            100% { transform: scale(1) rotate(var(--r)); opacity: 0.8; }
-        }
-
-        /* 底部信息 */
-        .footer-info {
-            margin-top: 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-        }
-        #qrcode {
-            background: #fff;
-            padding: 5px;
-            border: 1px solid #000;
-        }
-
-        /* 见证按钮区 */
-        .witness-area {
-            display: none;
-            justify-content: center;
-            gap: 40px;
-            width: 100%;
-            max-width: 360px;
-            margin-top: 10px;
-        }
-        .witness-btn {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            cursor: pointer;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .btn-circle {
-            width: 65px; height: 65px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 28px; color: #fff; transition: transform 0.1s;
-            box-shadow: 0 6px 0 rgba(0,0,0,0.3);
-        }
-        .btn-circle:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,0.3); }
-        .btn-label { margin-top: 10px; font-size: 13px; font-weight: bold; color: #fff; }
+        .stamp-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
         
-        .btn-dislike .btn-circle { background: #444; }
-        .btn-like .btn-circle { background: var(--red); }
-
-        .reset-link { color: #888; font-size: 12px; margin-top: 30px; cursor: pointer; text-decoration: underline; display: none; }
-
-        @media (max-width: 380px) {
-            .contract-card { padding: 30px 15px 20px; }
-            .title-box h2 { font-size: 28px; }
-            .value-text { font-size: 26px; }
+        /* 印章样式 */
+        .stamp {
+            position: absolute; font-weight: 900; padding: 4px 10px; border-radius: 4px;
+            opacity: 0.8; mix-blend-mode: multiply; border: 3px solid;
+            transform: translate(-50%, -50%) scale(1) rotate(var(--r));
+            animation: stampDown 0.1s cubic-bezier(0, 0, 0.2, 1);
+            white-space: nowrap;
         }
+        @keyframes stampDown { from { transform: translate(-50%, -50%) scale(2); opacity: 0; } }
+
+        .title-box { border-bottom: 3px solid #000; margin-bottom: 30px; text-align: center; padding-bottom: 10px; }
+        .title-box h2 { font-family: 'ZCOOL XiaoWei', serif; font-size: 38px; margin: 0; }
+
+        .content-row { margin: 30px 0; text-align: center; }
+        .label-text { font-size: 11px; color: #888; letter-spacing: 2px; }
+        .value-text { font-size: 34px; font-weight: 900; display: inline-block; margin-top: 8px; border-bottom: 2px solid #000; }
+
+        .punish-box {
+            background: #fff; border: 2px dashed #000; padding: 15px; margin-top: 30px;
+            text-align: center; position: relative;
+        }
+        .punish-label {
+            position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+            background: #000; color: #fff; padding: 2px 10px; font-size: 10px;
+        }
+        .punish-text { color: var(--red); font-weight: 900; font-size: 18px; }
+
+        .footer { margin-top: 40px; display: flex; justify-content: space-between; align-items: flex-end; }
+        #qrcode { background: #fff; padding: 4px; border: 1px solid #000; width: 50px; height: 50px; }
+
+        /* 底部操作提示 */
+        .tip-area { display: none; text-align: center; color: #666; font-size: 13px; margin-top: 20px; }
     </style>
 </head>
 <body>
 
-<div class="header" id="headerText">
-    <h1>2026 狠人契约</h1>
-    <p>—— 签字画押，年底算账 ——</p>
-</div>
-
 <div class="input-panel" id="inputPanel">
-    <div class="input-group">
-        <label>江湖称号 (NAME)</label>
-        <input type="text" id="username" maxlength="8" placeholder="你的名字">
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h1 style="font-family: 'ZCOOL XiaoWei'; color: #fff;">2026 狠人契约</h1>
+        <p style="color: #666; font-size: 12px;">生成后请手动盖章并截图分享</p>
     </div>
     <div class="input-group">
-        <label>2026 唯一主线 (GOAL)</label>
+        <label>江湖称号</label>
+        <input type="text" id="username" placeholder="输入你的名字">
+    </div>
+    <div class="input-group">
+        <label>2026 唯一主线</label>
         <select id="mainGoal">
-            <option value="暴富">搞钱 · 资产翻倍</option>
-            <option value="脱单">脱单 · 带人回家</option>
-            <option value="变强">进化 · 技能满点</option>
-            <option value="腹肌">身材 · 告别肥肉</option>
-            <option value="搞事业">事业 · 换个活法</option>
+            <option>搞钱 · 资产翻倍</option>
+            <option>脱单 · 告别单身</option>
+            <option>变强 · 升级技能</option>
+            <option>腹肌 · 狠甩肥肉</option>
         </select>
     </div>
     <div class="input-group">
-        <label>未达成惩罚 (STAKES)</label>
+        <label>未达成惩罚</label>
         <select id="punishment">
-            <option value="在群里发888元红包">群里发 888 元现金红包</option>
-            <option value="请今天点赞的朋友吃大餐">请今天点赞的朋友吃大餐</option>
-            <option value="剃光头并拍照置顶朋友圈">剃光头并拍照置顶</option>
-            <option value="手抄自律准则1000遍">手抄自律准则 1000 遍</option>
-            <option value="承认自己是菜狗并头像换成狗">换狗头像并承认是菜狗</option>
+            <option>给群里发 888 元红包</option>
+            <option>剃光头并拍照留念</option>
+            <option>手抄自律手册 100 遍</option>
+            <option>戒奶茶/戒烟一个月</option>
         </select>
     </div>
-    <button class="primary-btn" onclick="generate()">生成挑战书</button>
+    <button class="btn-generate" onclick="generate()">生成我的契约</button>
 </div>
 
-<div class="contract-card" id="card">
+<div class="contract-card" id="card" onclick="addStamp(event)">
     <div class="stamp-layer" id="stampLayer"></div>
     <div class="title-box">
-        <div style="font-size: 10px; letter-spacing: 4px; color: #999;">MISSION 2026</div>
+        <div style="font-size: 10px; letter-spacing: 5px;">TOP SECRET</div>
         <h2>年度挑战书</h2>
     </div>
-
     <div class="content-row">
-        <div class="label-text">挑战者 CHALLENGER</div>
+        <div class="label-text">挑战者</div><br>
         <div class="value-text" id="cName">路人甲</div>
     </div>
-
     <div class="content-row">
-        <div class="label-text">核心主线 MAIN QUEST</div>
-        <div class="value-text" id="cGoal" style="color: var(--red); font-size: 38px;">搞钱</div>
+        <div class="label-text">目标主线</div><br>
+        <div class="value-text" id="cGoal" style="color: var(--red);">搞钱</div>
     </div>
-
-    <div class="bet-section">
-        <div class="bet-label">若违此誓 PLEDGE</div>
-        <div class="bet-text" id="cPunish">群里发红包</div>
+    <div class="punish-box">
+        <div class="punish-label">违约代价</div>
+        <div class="punish-text" id="cPunish">发红包</div>
     </div>
-
-    <div class="footer-info">
-        <div style="text-align: left;">
-            <div class="label-text" style="margin-bottom: 15px;">签名 SIGNATURE</div>
-            <div id="cSign" style="font-family: cursive; font-size: 24px; font-weight: bold; transform: rotate(-3deg);">路人甲</div>
-            <div style="width: 100px; height: 1px; background: #000; margin-top: 5px;"></div>
+    <div class="footer">
+        <div>
+            <div class="label-text">签名处</div>
+            <div id="cSign" style="font-family: cursive; font-size: 24px; padding: 5px 0;">路人甲</div>
+            <div style="width: 80px; height: 1px; background: #000;"></div>
         </div>
-        <div class="qr-box">
-            <div id="qrcode"></div>
-            <div style="font-size: 8px; color: #999; margin-top: 4px; transform: scale(0.9);">扫码立同款</div>
-        </div>
+        <div id="qrcode"></div>
     </div>
 </div>
 
-<div class="witness-area" id="witnessArea">
-    <div class="witness-btn btn-dislike" onclick="addStamp('bad')">
-        <div class="btn-circle">👎</div>
-        <div class="btn-label">坐等翻车</div>
-    </div>
-    <div class="witness-btn btn-like" onclick="addStamp('good')">
-        <div class="btn-circle">🏮</div>
-        <div class="btn-label">力挺到底</div>
-    </div>
+<div class="tip-area" id="tipArea">
+    <p>👆 点击卡片空白处，盖上你的**决心印章**</p>
+    <p>满意后 **长按屏幕/截屏** 保存分享</p>
+    <button onclick="location.reload()" style="background:none; border:none; color:#888; text-decoration:underline; cursor:pointer;">重新填写</button>
 </div>
-
-<div class="reset-link" id="resetBtn" onclick="location.reload()">[ 撕毁契约重写 ]</div>
 
 <script>
-    const badMessages = ["我不信", "坐等打脸", "肯定翻车", "已截图", "想得美", "菜狗", "呵呵", "梦里有"];
-    const goodMessages = ["是个狠人", "必胜", "我看好你", "真汉子", "稳了", "格局打开", "加油", "准成"];
+    const stampTexts = ["必胜", "绝不反悔", "是个狠人", "已经截图", "立字为据", "2026冲", "干就完了", "拒绝借口"];
 
     function generate() {
-        const name = document.getElementById('username').value || "无名氏";
-        const goal = document.getElementById('mainGoal').options[document.getElementById('mainGoal').selectedIndex].text.split(' · ')[0];
-        const punish = document.getElementById('punishment').value;
-
-        // 填充内容
-        document.getElementById('cName').innerText = name;
-        document.getElementById('cSign').innerText = name;
-        document.getElementById('cGoal').innerText = goal;
-        document.getElementById('cPunish').innerText = punish;
+        document.getElementById('cName').innerText = document.getElementById('username').value || "无名氏";
+        document.getElementById('cSign').innerText = document.getElementById('username').value || "无名氏";
+        document.getElementById('cGoal').innerText = document.getElementById('mainGoal').value.split(' · ')[0];
+        document.getElementById('cPunish').innerText = document.getElementById('punishment').value;
 
         // 生成二维码
-        const qrContainer = document.getElementById("qrcode");
-        qrContainer.innerHTML = "";
-        new QRCode(qrContainer, {
+        new QRCode(document.getElementById("qrcode"), {
             text: window.location.href,
-            width: 50,
-            height: 50,
-            colorDark : "#000000",
-            colorLight : "#ffffff",
-            correctLevel : QRCode.CorrectLevel.M
+            width: 50, height: 50
         });
 
-        // 切换视图
         document.getElementById('inputPanel').style.display = 'none';
-        document.getElementById('headerText').style.display = 'none';
         document.getElementById('card').style.display = 'block';
-        document.getElementById('witnessArea').style.display = 'flex';
-        document.getElementById('resetBtn').style.display = 'block';
-        
-        // 氛围升级
-        document.body.style.background = '#3d0a0a';
+        document.getElementById('tipArea').style.display = 'block';
+        document.body.style.background = '#121212';
     }
 
-    function addStamp(type) {
-        const layer = document.getElementById('stampLayer');
+    function addStamp(e) {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
         const stamp = document.createElement('div');
         stamp.className = 'stamp';
+        stamp.innerText = stampTexts[Math.floor(Math.random() * stampTexts.length)];
         
-        const list = type === 'good' ? goodMessages : badMessages;
-        stamp.innerText = list[Math.floor(Math.random() * list.length)];
-        
-        // 设置随机位置和倾斜度
-        const x = 5 + Math.random() * 75;
-        const y = 5 + Math.random() * 85;
-        const r = Math.random() * 50 - 25;
-        
-        stamp.style.left = x + '%';
-        stamp.style.top = y + '%';
-        stamp.style.setProperty('--r', r + 'deg');
+        // 样式
+        const colors = ['#c62828', '#1565c0', '#2e7d32', '#000'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        stamp.style.color = color;
+        stamp.style.borderColor = color;
+        stamp.style.left = x + 'px';
+        stamp.style.top = y + 'px';
+        stamp.style.setProperty('--r', (Math.random() * 40 - 20) + 'deg');
 
-        // 设置颜色和边框
-        if(type === 'good') {
-            stamp.style.color = '#d93025';
-            stamp.style.border = '2px solid #d93025';
-        } else {
-            stamp.style.color = '#444';
-            stamp.style.border = '2px solid #444';
-            stamp.style.background = 'rgba(0,0,0,0.03)';
-        }
-
-        layer.appendChild(stamp);
-
-        // 手机震动反馈
-        if (navigator.vibrate) navigator.vibrate(40);
-        
-        // 卡片落印瞬间的微弱晃动
-        const card = document.getElementById('card');
-        card.style.transform = 'translateY(1px) scale(0.99)';
-        setTimeout(() => card.style.transform = 'translateY(0) scale(1)', 50);
+        document.getElementById('stampLayer').appendChild(stamp);
+        if (navigator.vibrate) navigator.vibrate(30);
     }
 </script>
-
 </body>
 </html>
